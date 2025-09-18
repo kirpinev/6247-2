@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переводы за рубеж</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Google Analytics GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNG605KE2R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VNG605KE2R');
+    </script>
+    
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(96171108, "init", {
+            clickmap:true,
+            trackLinks:true,
+            accurateTrackBounce:true,
+            webvisor:true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/96171108" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: white;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .transfers-page {
+        }
+
+        .easter-page {
+        }
+
+        .image-container {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .transfers-image {
+            width: 300px;
+            height: 200px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        .easter-image {
+            width: 200px;
+            height: 300px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: black;
+            text-align: left;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: black;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .button {
+            background-color: #000;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Roboto', sans-serif;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .button:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Страница переводов -->
+    <div class="page transfers-page active" id="transfersPage">
+        <div class="image-container">
+            <img src="images/04_0056 — копия 2_0056 3_0056 1.png" alt="Переводы за рубеж" class="transfers-image">
+        </div>
+        <h1>Переводы за рубеж голосом</h1>
+        <p>Это так же быстро, как и отправлять деньги по России: просто введите номер телефона или карты, выберите банк получателя и укажите сумму — в рублях или местной валюте, или сможете озвучить все данные голосом мульти-языковому ассистенту без клавиатуры. Минута — и всё готово.</p>
+        <button class="button" onclick="showEasterPage()">К переводам</button>
+    </div>
+
+    <!-- Страница с головой пасхи -->
+    <div class="page easter-page" id="easterPage">
+        <div class="image-container">
+            <img src="images/img.png" alt="Голова пасхи" class="easter-image">
+        </div>
+        <h1>Только тссс</h1>
+        <p>Вы поучаствовали в очень важном исследовании, которое поможет улучшить продукт. Вы — наш герой!</p>
+        <p style="margin-top: 40px; font-size: 18px; font-weight: 500;">Продукта не существует</p>
+    </div>
+
+    <script>
+        // Флаги для отслеживания первого рендера
+        let landingPageViewed = false;
+        let endPageViewed = false;
+
+        function showEasterPage() {
+            // Аналитика: клик на кнопку "К переводам"
+            gtag('event', '6247_click_continue_var2');
+            ym(96171108, 'reachGoal', '6247_click_continue_var2');
+            
+            // Сохраняем в localStorage, что пользователь перешел на заглушку
+            localStorage.setItem('hasVisitedEasterPage', 'true');
+            
+            document.getElementById('transfersPage').classList.remove('active');
+            document.getElementById('easterPage').classList.add('active');
+            
+            // Аналитика: просмотр финальной страницы (только при первом рендере)
+            if (!endPageViewed) {
+                gtag('event', '6247_end_page_view_var2');
+                ym(96171108, 'reachGoal', '6247_end_page_view_var2');
+                endPageViewed = true;
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        window.addEventListener('load', function() {
+            // Проверяем, был ли пользователь уже на заглушке
+            if (localStorage.getItem('hasVisitedEasterPage') === 'true') {
+                // Если был, показываем сразу заглушку
+                document.getElementById('transfersPage').classList.remove('active');
+                document.getElementById('easterPage').classList.add('active');
+                
+                // Аналитика: просмотр финальной страницы (только при первом рендере)
+                if (!endPageViewed) {
+                    gtag('event', '6247_end_page_view_var2');
+                    ym(96171108, 'reachGoal', '6247_end_page_view_var2');
+                    endPageViewed = true;
+                }
+            } else {
+                // Аналитика: просмотр экрана предложения (только при первом рендере)
+                if (!landingPageViewed) {
+                    gtag('event', '6247_page_view_landing_var2');
+                    ym(96171108, 'reachGoal', '6247_page_view_landing_var2');
+                    landingPageViewed = true;
+                }
+            }
+            
+            // Предотвращаем возврат назад со страницы пасхи
+            history.pushState(null, null, location.href);
+            window.addEventListener('popstate', function(event) {
+                if (document.getElementById('easterPage').classList.contains('active')) {
+                    history.pushState(null, null, location.href);
+                }
+            });
+            
+            // Дополнительная защита - отслеживаем попытки навигации
+            window.addEventListener('beforeunload', function() {
+                if (document.getElementById('easterPage').classList.contains('active')) {
+                    // Убеждаемся, что флаг сохранен
+                    localStorage.setItem('hasVisitedEasterPage', 'true');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
